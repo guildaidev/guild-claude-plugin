@@ -1,17 +1,17 @@
 # OpenAI plugin directory submission
 
-The same skills ship to ChatGPT and Codex through `.codex-plugin/plugin.json`.
-Its MCP config is `.codex-plugin/mcp.json`, not the root `.mcp.json`, because
-OpenAI's portal rejects custom headers and needs an OAuth block that Claude does
-not read. The hosted MCP server returns compact results by default, so the
-OpenAI config needs no header.
+The same skills and MCP config ship to ChatGPT and Codex through
+`.codex-plugin/plugin.json`. Both clients read the root `.mcp.json`: Claude
+ignores the `extensions.com.openai` OAuth block, and the file sends no headers
+because OpenAI's portal rejects them. The hosted MCP server returns compact
+results by default, so no header is needed.
 
 ## Build the package
 
 From the repository root:
 
 ```sh
-zip -qr guild-openai.zip . -x '.git/*' '.mcp.json' '.claude-plugin/marketplace.json' '.gitignore'
+zip -qr guild-openai.zip . -x '.git/*' '.claude-plugin/marketplace.json' '.gitignore'
 ```
 
 Bump `version` in both `.codex-plugin/plugin.json` and `.claude-plugin/plugin.json`

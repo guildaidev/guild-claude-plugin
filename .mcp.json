@@ -3,8 +3,15 @@
     "guild": {
       "type": "http",
       "url": "https://api.guild.ai/mcp",
-      "headers": {
-        "X-Guild-MCP-Result-Format": "compact"
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "client": {
+              "mode": "dcr"
+            }
+          }
+        }
       }
     }
   }

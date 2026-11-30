@@ -85,8 +85,8 @@ Claude reports errors and requests for user action.
 Completion of a wait does not mean that the agent succeeded.
 Cancellation of a wait does not stop the remote agent.
 
-The plugin sends `X-Guild-MCP-Result-Format: compact` to request compact results.
-The following session tools support this preference:
+The Guild server returns compact results by default, so the plugin sends no header.
+The following session tools return compact results:
 
 - `guild_start_agent_test_session`
 - `guild_send_session_message`
@@ -100,7 +100,7 @@ The workflow still checks the selected profile, workspace and version before sen
 Compact results keep execution IDs, status, required actions and the complete output.
 They omit repeated entity metadata.
 Other tools, including `guild_get_session` and `guild_get_session_events`, return complete responses.
-Servers without compact-result support return complete responses.
+Callers that need complete responses send `X-Guild-MCP-Result-Format: full`.
 
 To try this behavior:
 

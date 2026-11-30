@@ -12,7 +12,7 @@
   "license": "Apache-2.0",
   "keywords": ["agents", "automation", "guild"],
   "skills": "./skills/",
-  "mcpServers": "./.codex-plugin/mcp.json",
+  "mcpServers": "./.mcp.json",
   "interface": {
     "displayName": "Guild",
     "shortDescription": "Build and run agents on Guild",
