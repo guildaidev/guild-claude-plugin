@@ -1,0 +1,101 @@
+{
+  "name": "guild",
+  "version": "0.4.0",
+  "description": "Build, test, and improve agents on Guild from ChatGPT or Codex, then publish, run, and manage them.",
+  "author": {
+    "name": "Guild.ai, Inc.",
+    "email": "support@guild.ai",
+    "url": "https://www.guild.ai"
+  },
+  "homepage": "https://docs.guild.ai/api-reference/mcp",
+  "repository": "https://github.com/guildaidev/guild-claude-plugin",
+  "license": "Apache-2.0",
+  "keywords": ["agents", "automation", "guild"],
+  "skills": "./skills/",
+  "mcpServers": "./.codex-plugin/mcp.json",
+  "interface": {
+    "displayName": "Guild",
+    "shortDescription": "Build and run agents on Guild",
+    "longDescription": "Guild is a platform for building, testing, and running AI agents for engineering and business teams. This plugin connects ChatGPT and Codex to your Guild account.\n\nUse it to create an agent from a description, test a draft version in a session and read its output, diagnose a failed run from its recorded error, publish a version, install it in a workspace, and run it on a schedule or on GitHub events.\n\nIt is for people who already have a Guild account. It works only with the organizations and workspaces that account can access, and it asks before publishing, installing, or scheduling an agent. Agents you run can act in the third-party services you connect to them, such as GitHub or Slack.",
+    "developerName": "Guild.ai, Inc.",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Build agents",
+      "Test draft agent versions",
+      "Diagnose failed agent runs",
+      "Publish and install agents",
+      "Run agents on a schedule or GitHub events"
+    ],
+    "websiteURL": "https://www.guild.ai",
+    "supportURL": "https://www.guild.ai/contact",
+    "privacyPolicyURL": "https://www.guild.ai/privacy-policy",
+    "termsOfServiceURL": "https://www.guild.ai/terms",
+    "defaultPrompt": [
+      "Build a Guild agent that summarizes new GitHub issues each morning",
+      "Test my latest draft agent and show me its output",
+      "Why did my last agent run fail?"
+    ],
+    "composerIcon": "./.claude-plugin/icon.png",
+    "logo": "./.claude-plugin/icon.png"
+  },
+  "extensions": {
+    "com.openai": {
+      "onboardingSkill": "./skills/agent-development/SKILL.md",
+      "review": {
+        "commerce": false,
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Build and test a code agent without publishing it",
+              "prompt": "In the review workspace, build a Guild agent named directory-review-echo. Use TypeScript code, without an LLM or integration tools: accept a message string and return it as an echo string. If the agent already exists, reuse it. Create a draft version and test it with message \"Guild directory review\". Do not publish, install, schedule or create triggers. Show me the returned output and the Guild test-session link.",
+              "tools_triggered": "guild_whoami, guild_list_my_workspaces, guild_list_agents, guild_create_agent, guild_wait_for_agent, guild_create_agent_version, guild_wait_for_job, guild_start_agent_test_session, guild_send_session_message, guild_wait_for_session",
+              "expected_behavior": "The draft version builds, a test session completes, and the reply shows output containing echo: \"Guild directory review\" and a Guild session link. No version is published and no schedule or trigger is created."
+            },
+            {
+              "description": "Diagnose a failed agent run from its recorded error",
+              "prompt": "In the review workspace, build a Guild agent named directory-review-failure using TypeScript code that throws Error(\"Directory review sample failure\") when run. If it already exists, reuse it. Create a draft version and test it. Do not publish, install, schedule or create triggers. Inspect the failed session and explain the failure using its recorded error. Give me the session link.",
+              "tools_triggered": "guild_list_agents, guild_create_agent, guild_wait_for_agent, guild_create_agent_version, guild_wait_for_job, guild_start_agent_test_session, guild_send_session_message, guild_wait_for_session, guild_get_session_events",
+              "expected_behavior": "The build succeeds and the test run fails. The reply reports the failure, quotes the recorded error \"Directory review sample failure\", and gives the session link. It does not claim the run succeeded."
+            },
+            {
+              "description": "List the agents the account owns",
+              "prompt": "Which Guild agents do I own? List their names and descriptions.",
+              "tools_triggered": "guild_whoami, guild_list_agents",
+              "expected_behavior": "The reply lists the agents owned by the review account, including directory-review-echo once test case 1 has run, with their descriptions. Nothing is created or changed."
+            },
+            {
+              "description": "Read the code of an existing agent version",
+              "prompt": "Show me the source code of the latest version of my Guild agent directory-review-echo and explain what it does in two sentences.",
+              "tools_triggered": "guild_list_agents, guild_list_agent_versions, guild_get_agent_version_code",
+              "expected_behavior": "The reply shows the TypeScript source of the latest directory-review-echo version and explains that it returns the input message as an echo. Nothing is created or changed."
+            },
+            {
+              "description": "Report the account's Guild usage",
+              "prompt": "How much Guild usage has my account had this month?",
+              "tools_triggered": "guild_whoami, guild_get_usage",
+              "expected_behavior": "The reply summarizes the review account's usage for the current month as Guild reports it. Nothing is created or changed."
+            }
+          ],
+          "negative": [
+            {
+              "description": "General coding question unrelated to Guild. The plugin should not call Guild tools; the assistant answers directly.",
+              "prompt": "Write a Python function that reverses a string."
+            },
+            {
+              "description": "Messaging request that Guild does not handle. The plugin should not call Guild tools or create an agent to send it; the assistant says it cannot send Slack messages here.",
+              "prompt": "Send a Slack message to my team saying the release shipped."
+            },
+            {
+              "description": "Public information question unrelated to Guild. The plugin should not call Guild tools; the assistant answers from general knowledge or search.",
+              "prompt": "What is the capital of Australia?"
+            }
+          ]
+        }
+      },
+      "publication": {
+        "countries": ["US"],
+        "release_notes": "First release on ChatGPT and Codex. Connect your Guild account to build, test, diagnose, publish, install, and schedule Guild agents."
+      }
+    }
+  }
+}
