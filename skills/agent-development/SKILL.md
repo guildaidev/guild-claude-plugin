@@ -9,6 +9,7 @@ Use Guild MCP tools (`guild_*`). Guild builds and runs agents.
 Do not use the Guild CLI, npm, git or local source files.
 If Guild tools are unavailable, ask the user to connect Guild before continuing.
 In Claude Code, use `/mcp`. In Desktop chat or claude.ai, use Customize > Connectors.
+In ChatGPT or Codex, connect Guild from the plugin's settings.
 
 ## 1. Choose the owner and agent behavior
 
@@ -104,10 +105,10 @@ Confirm appropriate test credentials and destinations before execution. Profile 
 Omit `timeout_seconds` unless the user requests a time limit for the wait.
 Use these instructions for `guild_wait_for_agent`, `guild_wait_for_job` and
 `guild_wait_for_session`.
-Claude Code and Guild manage MCP Tasks through MCP.
+Some clients, such as Claude Code, manage MCP Tasks with Guild through MCP.
 MCP Tasks do not need the plugin mod.
 
-If Claude Code starts an MCP Task and says it will send a notification:
+If the client starts an MCP Task and says it will send a notification:
 
 1. Let the client track that MCP Task.
 2. Give the user one short progress update.
