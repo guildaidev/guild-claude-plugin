@@ -2,17 +2,7 @@
   "mcpServers": {
     "guild": {
       "type": "http",
-      "url": "https://api.guild.ai/mcp",
-      "extensions": {
-        "com.openai": {
-          "auth": {
-            "type": "oauth",
-            "client": {
-              "mode": "dcr"
-            }
-          }
-        }
-      }
+      "url": "https://api.guild.ai/mcp"
     }
   }
 }
