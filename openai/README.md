@@ -1,23 +1,22 @@
 # OpenAI plugin directory submission
 
-The same skills ship to ChatGPT and Codex through `.codex-plugin/plugin.json`.
-The MCP config is split by client. Claude reads the root `.mcp.json`, which
-holds only `type` and `url`: the Claude directory refuses fields outside its
-allowed list, including OpenAI's `extensions` block. ChatGPT and Codex read
-`openai.mcp.json`, which adds the `extensions.com.openai` OAuth block. Neither
-file sends headers, because OpenAI's portal rejects them and the hosted MCP
-server returns compact results by default.
+This folder holds only what differs for ChatGPT and Codex: the manifest in
+`.codex-plugin/plugin.json` and an MCP config with OpenAI's
+`extensions.com.openai` OAuth block. The Claude directory refuses that block and
+any MCP config it could load, which is why OpenAI files stay out of `claude/`.
+The config sends no headers, because OpenAI's portal rejects them and the hosted
+MCP server returns compact results by default.
 
 ## Build the package
 
-From the repository root:
-
 ```sh
-zip -qr guild-openai.zip . -x '.git/*' '.claude-plugin/marketplace.json' '.gitignore'
+openai/build.sh /path/to/guild-openai.zip
 ```
 
-Bump `version` in both `.codex-plugin/plugin.json` and `.claude-plugin/plugin.json`
-for each release. OpenAI rejects a reused version.
+The script stages this folder with `claude/skills/` and the Claude icon (as
+`assets/icon.png`), then zips it. Bump `version` in both
+`openai/.codex-plugin/plugin.json` and `claude/.claude-plugin/plugin.json` for
+each release. OpenAI rejects a reused version.
 
 ## Submit
 
