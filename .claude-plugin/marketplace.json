@@ -8,7 +8,7 @@
   "plugins": [
     {
       "name": "guild",
-      "source": "./",
+      "source": "./claude",
       "description": "Build, test, and improve agents on Guild from Claude, then publish, run, and manage them."
     }
   ]

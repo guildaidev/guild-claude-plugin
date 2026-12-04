@@ -9,10 +9,10 @@ Claude Code and Guild provide MCP Tasks through MCP.
 
 | Portal finding | Repository response | What remains |
 | --- | --- | --- |
-| File types outside the directory allowlist | The package contains Markdown, text, JSON and images. The SDK-reference update procedure is in the README, with provenance in `skills/CLI_SKILLS_SOURCE.txt`. | Validate the candidate with the strict directory profile. |
+| File types outside the directory allowlist | The package contains Markdown, text, JSON and images. The SDK-reference update procedure is in the README, with provenance in `claude/skills/CLI_SKILLS_SOURCE.txt`. | Validate the candidate with the strict directory profile. |
 | Publisher name may be confused with an existing listing | Keep the actual publisher, Guild.ai, Inc., with its `guild.ai` author URL and support email. Supply the Guild repository and domain as identity evidence. | Ask Anthropic to review the reported similarity to Built AI, Inc. Do not misrepresent the publisher to evade a name check. |
 | Unrecognized field in `plugin.json` | `privacyPolicyUrl`, `termsOfServiceUrl` and `supportUrl` are listing fields the directory reads and Claude Code ignores. | Informational. |
-| Images and fonts passed without a code check | The report identifies the bundled `.claude-plugin/icon.png`. | Informational; retain the normal plugin icon. |
+| Images and fonts passed without a code check | The report identifies the bundled `claude/.claude-plugin/icon.png`. | Informational; retain the normal plugin icon. |
 
 The portal also reports that the repository is private. Private source can be
 validated and reviewed, but publishing requires a public repository. A
