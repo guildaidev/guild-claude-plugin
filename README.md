@@ -1,4 +1,18 @@
-# Guild plugin for Claude
+# Guild plugin
+
+This repository packages the Guild plugin for each AI provider. Each folder is
+self-contained, because each provider's directory scans only the folder it is
+given.
+
+| Folder | Provider | Submitted to |
+| --- | --- | --- |
+| `claude/` | Claude Code, Claude Desktop, claude.ai | Claude plugin directory, path `claude` |
+| `openai/` | ChatGPT, Codex | OpenAI plugin directory, as a ZIP from `openai/build.sh` |
+
+The skills live once, in `claude/skills/`. The OpenAI build copies them, so edit
+them only there.
+
+## Claude
 
 The plugin connects Claude to Guild's hosted MCP server at `https://api.guild.ai/mcp`.
 Claude can build, test and revise private Guild agents through this connection.
@@ -9,7 +23,7 @@ The plugin works in Claude Code, Claude Desktop and claude.ai.
 ## Install
 
 ```
-/plugin marketplace add guildaidev/guild-claude-plugin
+/plugin marketplace add guildaidev/guild-plugin
 /plugin install guild@guild
 ```
 
@@ -34,7 +48,7 @@ into test services.
 
 To try a local checkout:
 
-1. Start Claude Code with `claude --plugin-dir /absolute/path/to/guild-claude-plugin`.
+1. Start Claude Code with `claude --plugin-dir /absolute/path/to/guild-plugin/claude`.
 2. Authenticate Guild through `/mcp`.
 3. Invoke `/guild:agent-development` with your agent idea.
 
@@ -42,14 +56,14 @@ A local plugin does not deploy changes to the connected Guild backend.
 
 ### Updating the SDK reference
 
-`skills/agent-development/references/` is a copy of the agent-writing half of the Guild CLI's skill in guildcode (`cli/docs/skills`). guildcode is the source of truth. Do not edit the copies here. `skills/CLI_SKILLS_SOURCE.txt` records the guildcode commit they came from.
+`claude/skills/agent-development/references/` is a copy of the agent-writing half of the Guild CLI's skill in guildcode (`cli/docs/skills`). guildcode is the source of truth. Do not edit the copies here. `claude/skills/CLI_SKILLS_SOURCE.txt` records the guildcode commit they came from.
 
 To update them from a guildcode checkout at `$SRC`:
 
 1. Write the header below to the top of each of the four files. It tells Claude which MCP tool stands in for each CLI command the text mentions.
 2. Below the header, put the `## SDK Essentials` section and everything after it from `cli/docs/skills/agent-dev.md` into `sdk.md`.
 3. Below the header, put `cli/docs/skills/agent-dev-references/compiler.md`, `integrations.md` and `project.md` into the files of the same name.
-4. Write the guildcode commit hash to `skills/CLI_SKILLS_SOURCE.txt` and commit.
+4. Write the guildcode commit hash to `claude/skills/CLI_SKILLS_SOURCE.txt` and commit.
 
 ```markdown
 <!-- Copied from guildcode cli/docs/skills. See "Updating the SDK reference" in the README. Do not edit. -->
@@ -113,10 +127,10 @@ The [reviewer guide](docs/reviewer-guide.md#try-a-background-run) gives a custom
 
 ## Working on the plugin
 
-Run the plugin from a checkout with `claude --plugin-dir .`. Before a commit:
+Run the plugin from a checkout with `claude --plugin-dir claude`. Before a commit:
 
 ```bash
-claude plugin validate . --profile directory --strict
+claude plugin validate claude --profile directory --strict
 ```
 
 The [reviewer guide](docs/reviewer-guide.md) has two example workflows, expected results, and the maintainer steps for a directory submission.

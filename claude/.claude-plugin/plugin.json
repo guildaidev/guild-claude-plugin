@@ -1,6 +1,6 @@
 {
   "name": "guild",
-  "version": "0.4.1",
+  "version": "0.5.0",
   "license": "Apache-2.0",
   "description": "Build, test, and improve agents on Guild from Claude, then publish, run, and manage them.",
   "author": {
@@ -9,7 +9,7 @@
     "url": "https://www.guild.ai"
   },
   "homepage": "https://docs.guild.ai/api-reference/mcp",
-  "repository": "https://github.com/guildaidev/guild-claude-plugin",
+  "repository": "https://github.com/guildaidev/guild-plugin",
   "keywords": [
     "agents",
     "mcp",
